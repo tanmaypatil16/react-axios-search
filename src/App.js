@@ -1,23 +1,28 @@
-import logo from './logo.svg';
-import './App.css';
+import { useEffect, useState } from "react";
+import { getUsers } from "./services/api";
+import SearchBar from "./components/SearchBar";
+import DataList from "./components/DataList";
+import "./App.css";
 
 function App() {
+  const [users, setUsers] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
+
+  useEffect(() => {
+    getUsers().then((res) => setUsers(res.data));
+  }, []);
+
+  const filtered = users.filter((u) =>
+    u.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app">
+      <div className="container">
+        <h1>🔍 User Search</h1>
+        <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+        <DataList data={filtered} />
+      </div>
     </div>
   );
 }
